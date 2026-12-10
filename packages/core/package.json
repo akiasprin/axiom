@@ -1,0 +1,16 @@
+{
+  "name": "@axiom/core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@axiom/settings": "*",
+    "eventsource-parser": "^4.1.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}

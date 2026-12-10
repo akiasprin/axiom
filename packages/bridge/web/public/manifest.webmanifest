@@ -1,0 +1,22 @@
+{
+  "name": "Axiom Bridge",
+  "short_name": "Axiom",
+  "description": "Remote companion web interface for Axiom sessions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#19191b",
+  "theme_color": "#19191b",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/axiom-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@axiom/tui",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts"
+  },
+  "bin": {
+    "axiom": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@axiom/core": "*",
+    "@axiom/harness": "*",
+    "@axiom/settings": "*",
+    "@earendil-works/pi-tui": "^1.8.0",
+    "@wasm-fmt/ruff_fmt": "^0.15.20",
+    "@wasm-fmt/shfmt": "^0.2.7",
+    "prettier": "^3.10.2",
+    "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "@types/prismjs": "^1.26.6",
+    "@types/ws": "^8.18.2",
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,188 @@
+/* Axiom Bridge WebUI */
+:root {
+  color-scheme: dark;
+  --paper: #19191b;
+  --chrome: #252527;
+  --sub: #313133;
+  --elevated: #39393d;
+  --selected: #414145;
+  --user-bg: #0763cb;
+  --user-tui-bg: #204b78;
+  --user-ink: var(--ink-1);
+  --user-line: var(--line);
+  --code-bg: #252527;
+  --code-ink: #e5e5ea;
+  --code-keyword: #a1bbff;
+  --code-string: #a3dfca;
+  --code-name: #86dcff;
+  --code-number: #f0c482;
+  --hover: rgba(229, 229, 234, 0.08);
+  --active: rgba(229, 229, 234, 0.135);
+
+  --ink-1: #f5f5f7;
+  --ink-2: #e5e5ea;
+  --ink-3: #b9b9bf;
+  --ink-4: #a0a0a8;
+  --accent: #5cb8ff;
+  --accent-hover: #83cbff;
+  --accent-ink: #031526;
+  --send-bg: var(--accent);
+  --reply-ink: var(--ink-2);
+  --accent-soft: rgba(92, 184, 255, 0.15);
+  --running: #3cd3fe;
+  --line: #ffffff18;
+  --line-2: #ffffff26;
+  --stream-grid-line: rgba(255, 255, 255, 0.045);
+  --card-surface: #1f1f22;
+  --card-head-bg: #242428;
+  --card-surface-2: #25252a;
+  --table-head-bg: #2b2b30;
+
+  --ok: #52d780;
+  --ok-soft: rgba(82, 215, 128, 0.16);
+  --warn: #f1bf73;
+  --warn-ink: #1e1404;
+  --warn-soft: rgba(241, 191, 115, 0.17);
+  --danger: #ff8c9a;
+  --danger-ink: #26090e;
+  --danger-soft: rgba(255, 140, 154, 0.17);
+  --specular: rgba(255, 255, 255, 0.1);
+
+  --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 14px 40px rgba(0, 0, 0, 0.56);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 8px 26px rgba(0, 0, 0, 0.26);
+  --composer-menu-bg: color-mix(in srgb, var(--sub) 76%, transparent);
+
+  --sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "Microsoft YaHei", "Microsoft YaHei UI", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+  --sb-w: 268px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fcfcfd;
+  --chrome: #f0f0f2;
+  --sub: #ffffff;
+  --elevated: #ffffff;
+  --selected: #dedee3;
+  --running: #006e8b;
+  --user-bg: #354fb3;
+  --user-tui-bg: #e6e9f7;
+  --user-ink: #ffffff;
+  --user-line: #354fb3;
+  --code-bg: #f2f2f4;
+  --code-ink: #252527;
+  --code-keyword: #5244a8;
+  --code-string: #12634f;
+  --code-name: #3f57a8;
+  --code-number: #884e0c;
+  --hover: rgba(28, 28, 30, 0.05);
+  --active: rgba(28, 28, 30, 0.1);
+
+  --ink-1: #19191b;
+  --ink-2: #313133;
+  --ink-3: #595960;
+  --ink-4: #616169;
+  --accent: #354fb3;
+  --accent-hover: #283e94;
+  --accent-ink: #ffffff;
+  --send-bg: var(--accent);
+  --reply-ink: var(--ink-2);
+  --accent-soft: rgba(53, 79, 179, 0.1);
+  --line: rgba(28, 28, 30, 0.105);
+  --line-2: rgba(28, 28, 30, 0.2);
+  --stream-grid-line: rgba(28, 28, 30, 0.045);
+  --card-surface: #ffffff;
+  --card-head-bg: #f7f7fa;
+  --card-surface-2: #f5f5f8;
+  --table-head-bg: #eeeef3;
+
+  --ok: #137641;
+  --ok-soft: rgba(19, 118, 65, 0.095);
+  --warn: #8b5400;
+  --warn-ink: #ffffff;
+  --warn-soft: rgba(139, 84, 0, 0.1);
+  --danger: #b52b40;
+  --danger-ink: #ffffff;
+  --danger-soft: rgba(181, 43, 64, 0.09);
+  --specular: rgba(255, 255, 255, 0.96);
+
+  --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.16);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+body {
+  font: 15px/1.7 var(--sans);
+  color: var(--ink-1);
+  background: var(--paper);
+  -webkit-font-smoothing: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+:is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button {
+  cursor: pointer;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    opacity 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-4);
+}

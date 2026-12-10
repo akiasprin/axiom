@@ -1,0 +1,332 @@
+/* Opaque on purpose: WebKit misdraws box-shadow on backdrop-filtered boxes. */
+.bar {
+  position: sticky;
+  top: 52px;
+  z-index: 12;
+  width: min(780px, calc(100% - 24px));
+  margin: 8px auto 0;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--paper) 94%, var(--chrome));
+  box-shadow: var(--shadow-pill);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.modeTabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--chrome);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.tabBtn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tabBtn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.findGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 80px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--chrome);
+  color: var(--ink-1);
+  padding: 0 52px 0 9px;
+  font-size: 13px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.counter {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.navBtn {
+  border: 1px solid var(--line);
+  background: var(--chrome);
+  color: var(--ink-2);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.navBtn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+.navBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.turnsSummary {
+  flex: 1;
+  font-size: 12px;
+  color: var(--ink-3);
+  padding: 0 4px;
+}
+
+.turnsList {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.turnRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-1);
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.turnRow:hover {
+  background: var(--hover);
+}
+
+.turnIndex {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.turnText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.turnTime {
+  font-size: 11px;
+  color: var(--ink-4);
+  flex-shrink: 0;
+}
+
+.earlierHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--chrome);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.earlierHint > span {
+  min-width: 0;
+}
+
+.earlierBtn {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.earlierBtn:hover {
+  text-decoration: underline;
+}
+
+/* Phones: mode switch and close on top, a full-width find row below. */
+@media (max-width: 920px) {
+  .bar {
+    top: calc(var(--mobile-header-top, 8px) + 56px);
+    width: auto;
+    margin: 4px var(--mobile-gutter, 12px) 0;
+    border-radius: 16px;
+    background: var(--sub);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 30%);
+  }
+
+  :global(:root[data-theme="light"]) .bar {
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgb(23 33 54 / 12%);
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .modeTabs {
+    padding: 3px;
+    border-radius: 11px;
+  }
+
+  .tabBtn {
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .closeBtn {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .findGroup {
+    order: 2;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+
+  .inputWrap {
+    min-width: 0;
+  }
+
+  .input {
+    height: 40px;
+    padding: 0 64px 0 12px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .counter {
+    right: 12px;
+    font-size: 12.5px;
+  }
+
+  .navBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .navBtn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .turnsSummary {
+    display: none;
+  }
+
+  .turnsList {
+    max-height: min(50dvh, 360px);
+    padding: 6px;
+  }
+
+  .turnRow {
+    min-height: 44px;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .turnIndex {
+    min-width: 28px;
+    font-size: 12px;
+  }
+
+  .turnTime {
+    font-size: 12px;
+  }
+
+  .earlierHint {
+    padding: 6px 8px 6px 14px;
+    font-size: 12.5px;
+  }
+
+  .earlierBtn {
+    min-height: 32px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}
+
+:global([data-search-hit="true"]) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 10px;
+}

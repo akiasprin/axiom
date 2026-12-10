@@ -1,0 +1,71 @@
+id: worktree
+version: 2
+initial: provision
+states:
+  provision:
+    type: action
+    stage: setup
+    handler: worktree.provision
+    docket: creating_worktree
+    requires:
+      - resolved_base_commit
+    "on":
+      created: work
+      blocked: abandoned
+
+  work:
+    type: agent
+    stage: work
+    handler: worktree.implement
+    scope: managed_worktree
+    docket: work_in_progress
+    requires:
+      - verified_worktree_scope
+    "on":
+      sync_base: work
+      integrated: clean_integrated
+      discard: confirm_discard
+
+  clean_integrated:
+    type: action
+    stage: exit
+    handler: worktree.clean_integrated
+    docket: clean_integrated
+    "on":
+      cleaned: merged
+      dirty: work
+      cleanup_failed: merged
+
+  confirm_discard:
+    type: command
+    stage: exit
+    docket: confirm_discard
+    requires:
+      - informed_discard_question
+    command:
+      tool: request_user_input
+      args:
+        questions: { from: questions.discard_confirmation }
+      decode: request_user_input_choice
+    "on":
+      revise: work
+      refresh: confirm_discard
+      discard: delete_worktree
+
+  delete_worktree:
+    type: action
+    stage: exit
+    handler: worktree.delete_worktree
+    docket: delete_worktree
+    "on":
+      refresh: confirm_discard
+      deleted: abandoned
+      cleanup_failed: abandoned
+
+  merged:
+    type: end
+    outcome: merged
+
+  abandoned:
+    type: end
+    outcome: abandoned

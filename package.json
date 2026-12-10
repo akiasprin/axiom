@@ -1,0 +1,47 @@
+{
+  "name": "axiom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "packages/bridge/web"
+  ],
+  "scripts": {
+    "axiom": "node --experimental-strip-types packages/tui/src/cli.ts",
+    "axiom:bridge": "node --experimental-strip-types packages/bridge/src/cli.ts",
+    "build:bridge-web": "npm --workspace @axiom/bridge-web run build",
+    "dev:bridge-web": "npm --workspace @axiom/bridge-web run dev",
+    "test:bridge-web": "npm --workspace @axiom/bridge-web run test",
+    "test:bridge-e2e": "npm run build:bridge-web && npm --workspace @axiom/bridge-web run test:e2e",
+    "typecheck:bridge-web": "tsc -p packages/bridge/web/tsconfig.json --noEmit",
+    "docker:build": "docker build -t axiom-runtime:live-mount .",
+    "format": "node scripts/format.mjs fmt",
+    "format:check": "node scripts/format.mjs check --list-different",
+    "typecheck": "tsc --noEmit && tsc -p packages/bridge/web/tsconfig.json --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "test:core": "node --import ./scripts/test-env.mjs --experimental-strip-types --test packages/core/test/*.test.ts",
+    "test:harness": "node --import ./scripts/test-env.mjs --experimental-strip-types --test packages/harness/test/*.test.ts",
+    "test:tui": "node --import ./scripts/test-env.mjs --experimental-strip-types --test packages/tui/test/*.test.ts",
+    "test:bridge": "node --import ./scripts/test-env.mjs --experimental-strip-types --test packages/bridge/test/*.test.ts && npm run test:bridge-web",
+    "test:web-local": "node --experimental-strip-types --test packages/tui/test/web_fetch.local.ts",
+    "test:browser-local": "node --experimental-strip-types --test packages/tui/test/browser.local.ts",
+    "test:docker-live": "node --experimental-strip-types --test packages/tui/test/docker_live.local.ts packages/tui/test/docker_git.local.ts packages/tui/test/docker_ports.local.ts",
+    "test:image-gateway": "node --experimental-strip-types packages/core/test/image.gateway.ts",
+    "smoke:agent": "node --experimental-strip-types packages/harness/test/agent.smoke.ts",
+    "smoke:tools": "node --import ./scripts/test-env.mjs --experimental-strip-types packages/harness/test/tools.smoke.ts",
+    "smoke:sandbox": "node --experimental-strip-types packages/harness/test/command.smoke.ts"
+  },
+  "devDependencies": {
+    "@dprint/clang-format": "0.3.3",
+    "@dprint/dockerfile": "0.11.0",
+    "@dprint/prettier": "0.73.1",
+    "@dprint/ruff": "0.12.6",
+    "@types/node": "^26.6.11",
+    "dprint": "0.66.2",
+    "typescript": "^7.0.2"
+  }
+}

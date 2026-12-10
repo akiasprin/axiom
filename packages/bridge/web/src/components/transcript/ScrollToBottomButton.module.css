@@ -1,0 +1,76 @@
+.wrap {
+  position: relative;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.button {
+  position: absolute;
+  bottom: 12px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper-elevated, var(--paper));
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 24%);
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.button:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.unread {
+  border-color: var(--accent);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* The page scrolls on phones, so float the button just above the fixed composer. */
+@media (max-width: 920px) {
+  .wrap {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(
+      var(--composer-dock-height, 112px) + var(--composer-safe-bottom, 12px)
+    );
+  }
+
+  .button {
+    bottom: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    background: var(--sub);
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 22%);
+  }
+
+  :global(:root[data-theme="light"]) .button {
+    background: var(--paper);
+    box-shadow: 0 4px 14px rgb(23 33 54 / 12%);
+  }
+}

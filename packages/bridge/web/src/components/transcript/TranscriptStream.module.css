@@ -1,0 +1,12 @@
+/* Width and gutters come from `.m-stream > *`, like non-virtualized rows. */
+.virtualTrack {
+  position: relative;
+}
+
+.virtualRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-bottom: 14px;
+}

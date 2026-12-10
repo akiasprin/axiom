@@ -1,0 +1,934 @@
+/* ============================================================
+   Responsive Mobile Breakpoint
+   ============================================================ */
+@media (hover: none) {
+  .msg-act {
+    opacity: 0.72;
+  }
+  /* Touch: a taller bar and button, still inside the gap below the reply. */
+  .reply-meta {
+    --meta-height: 32px;
+  }
+  .reply-meta .reply-copy {
+    height: 26px;
+  }
+  .tool-strip > summary,
+  .tool-row-btn {
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 920px) {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+  html {
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+  html:has(
+    .img-scrim:not([hidden]),
+    .sketch-graph[open],
+    .dag-inspector-pane[data-sheet-open="true"]
+  ) {
+    overflow-y: hidden;
+  }
+  .app-shell {
+    /* Shared by the chat column and the inspector, which are siblings in this grid. */
+    --mobile-gutter: max(
+      12px,
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+    /* Keep top/bottom bars clear of Safari's edge color samplers (~10px). */
+    --mobile-header-top: max(8px, env(safe-area-inset-top, 0px));
+    --composer-safe-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    /* Let Safari's page scroller carry messages beneath its status area. */
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    z-index: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto;
+  }
+  /* The header row keeps its height; the inspector takes the rest of the screen. */
+  .app-shell.view-subpage {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .paper-col {
+    --chat-gutter: max(14px, var(--mobile-gutter));
+    container-type: normal;
+    padding-top: var(--mobile-header-top);
+    padding-bottom: var(--composer-safe-bottom);
+    overflow: visible;
+    background-image: none;
+  }
+  /* Fixed 32x32 grid behind the mobile stream. Exceeding 1.05x viewport height
+     keeps Safari's fixedContainerEdges from tinting the translucent bars while
+     -64px (-2 * 32px) preserves exact grid phase at y = 0. */
+  .paper-col::before {
+    content: "";
+    position: fixed;
+    inset: -64px 0 -96px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: transparent;
+    background-image:
+      linear-gradient(to right, var(--stream-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--stream-grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .app-shell:not(.view-subpage) .paper-col {
+    padding-bottom: calc(
+      var(--composer-dock-height, 112px) + var(--composer-safe-bottom)
+    );
+  }
+  .chat-scroll {
+    flex-basis: auto;
+  }
+  .m-header {
+    top: var(--mobile-header-top);
+    padding: 4px var(--mobile-gutter);
+    gap: 12px;
+    background: transparent;
+    pointer-events: none;
+  }
+  .m-header > button {
+    pointer-events: auto;
+  }
+  .m-title {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .m-title[data-scrolled] {
+    opacity: 0;
+  }
+  #btn-open-drawer,
+  #btn-session-search,
+  #btn-theme,
+  #btn-toggle-bento {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  :is(#btn-session-search, #btn-theme, #btn-toggle-bento) svg {
+    width: 20px;
+    height: 20px;
+  }
+  .composer-actions button {
+    min-height: 40px;
+  }
+  .modal-scrim,
+  .sheet-scrim {
+    /* Stay clear of Safari's top/bottom edge samplers (~10px) so both bars remain translucent over the dimmed, blurred page. */
+    inset: max(12px, env(safe-area-inset-top, 0px)) 0
+      max(12px, env(safe-area-inset-bottom, 0px));
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    touch-action: none;
+  }
+  .pair-card,
+  .sheet {
+    max-height: 100%;
+    overscroll-behavior: contain;
+    touch-action: auto;
+  }
+  html:has(.modal-scrim:not([hidden]), .sheet-scrim:not([hidden])),
+  html:has(.modal-scrim:not([hidden]), .sheet-scrim:not([hidden])) body,
+  html:has(.modal-scrim:not([hidden]), .sheet-scrim:not([hidden])) .app-shell {
+    background: color-mix(in srgb, var(--paper) 68%, #000);
+  }
+  html:has(.modal-scrim:not([hidden]), .sheet-scrim:not([hidden])) .paper-col {
+    filter: blur(4px) brightness(0.68);
+  }
+  html:has(.modal-scrim:not([hidden]), .sheet-scrim:not([hidden]))
+    .paper-col::before {
+    inset: 0;
+  }
+  /* Session drawer (direction A): the drawer rests under the page, and
+     opening it shrinks the conversation into a card pushed to the right.
+     useMobileDrawerMotion sets html[data-drawer], html[data-drawer-open],
+     and the --drawer-* values. */
+  .app-shell {
+    --drawer-w: min(78vw, 312px);
+    --drawer-push: calc(var(--drawer-w) + 6px);
+    --drawer-shrink: 0.12;
+    --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --drawer-time: 0.36s;
+    --drawer-card-dim: rgb(0 0 0 / 22%);
+    --drawer-card-shadow: -18px 0 48px rgb(0 0 0 / 42%);
+    --drawer-bleed-top: 0px;
+    --drawer-bleed-bottom: min(
+      max(0px, calc(100lvh - 100dvh)),
+      var(--drawer-max-bleed-bottom, 0px)
+    );
+  }
+  @supports (-webkit-touch-callout: none) {
+    .app-shell {
+      /* Let scrolled transcript content extend behind iOS Safari's top bar
+         as the card closes instead of popping in when the drawer settles. */
+      --drawer-bleed-top: min(var(--drawer-scroll-y, 0px), 64px);
+    }
+  }
+  :root[data-theme="light"] .app-shell {
+    --drawer-card-dim: rgb(16 24 40 / 6%);
+    --drawer-card-shadow: -18px 0 48px rgb(23 33 54 / 16%);
+  }
+  .paper-col {
+    z-index: 1;
+  }
+  /* Transition the root backdrop alongside the card instead of snapping
+     from --chrome back to --paper on the final settle frame. */
+  html[data-drawer],
+  html[data-drawer] body,
+  html[data-drawer] .app-shell {
+    background-color: var(--paper);
+    transition: background-color var(--drawer-time) var(--drawer-ease);
+  }
+  html[data-drawer-open],
+  html[data-drawer-open] body,
+  html[data-drawer-open] .app-shell {
+    background-color: var(--chrome);
+  }
+  html[data-drawer-drag],
+  html[data-drawer-drag] body,
+  html[data-drawer-drag] .app-shell {
+    background-color: color-mix(
+      in srgb,
+      var(--chrome) calc(var(--drawer-p, 0) * 100%),
+      var(--paper)
+    );
+    transition: none;
+  }
+  /* The drawer layers below are absolute at the viewport top (--drawer-top),
+     never position: fixed. Safari tints its top and bottom bars from fixed
+     elements within ~10px of the edges; a full-width fixed card made the top
+     bar turn opaque and then transparent again on every open and close.
+     Keep html overflow visible so Safari never leaves its scrollable-page
+     translucent bar mode; touch/wheel guards hold the page still instead. */
+  html[data-drawer] {
+    overscroll-behavior: none;
+  }
+  html[data-drawer] .app-shell {
+    /* Preserve the document's scroll range while the page is a card. */
+    min-height: var(--drawer-page-height, 100svh);
+    overflow-x: clip;
+  }
+  html[data-drawer] .paper-col {
+    /* Animate one viewport (plus any Safari bar bleed), never a
+       multi-thousand-pixel document. Clip-path unveils the bleed and unrounds
+       the corners continuously as --drawer-p returns to 0. */
+    position: absolute;
+    top: calc(var(--drawer-top, 0px) - var(--drawer-bleed-top, 0px));
+    left: 0;
+    width: 100%;
+    height: calc(
+      var(--visual-viewport-height, 100dvh) + var(--drawer-bleed-top, 0px) +
+        var(--drawer-bleed-bottom, 0px)
+    );
+    min-height: 0;
+    overflow: clip;
+    border-radius: 0;
+    background-color: var(--paper);
+    clip-path: inset(
+      min(
+          var(--drawer-bleed-top, 0px),
+          calc(var(--drawer-p, 0) * 4 * var(--drawer-bleed-top, 0px))
+        )
+        0
+        min(
+          var(--drawer-bleed-bottom, 0px),
+          calc(var(--drawer-p, 0) * 4 * var(--drawer-bleed-bottom, 0px))
+        )
+        0 round calc(var(--drawer-p, 0) * 42px)
+    );
+    transform: translateX(calc(var(--drawer-p, 0) * var(--drawer-push)))
+      scale(calc(1 - var(--drawer-p, 0) * var(--drawer-shrink)));
+    transform-origin: 0
+      calc(
+        var(--drawer-bleed-top, 0px) + var(--visual-viewport-height, 100dvh) / 2
+      );
+    transition:
+      transform var(--drawer-time) var(--drawer-ease),
+      clip-path var(--drawer-time) var(--drawer-ease);
+    will-change: transform, clip-path;
+  }
+  html[data-drawer] .paper-col::before {
+    inset: 0;
+    background-position: 0 var(--drawer-bleed-top, 0px);
+  }
+  html[data-drawer] .chat-scroll {
+    /* Keep the exact reading position inside the frozen viewport. */
+    flex: none;
+    transform: translateY(
+      calc(var(--drawer-bleed-top, 0px) - var(--drawer-scroll-y, 0px))
+    );
+  }
+  /* Keep the floating header anchored to the top of the card while scrolled so
+     its frosted pills do not vanish during the motion and pop back on settle. */
+  html[data-drawer] .m-header {
+    position: relative;
+    top: auto;
+    transform: translateY(var(--drawer-scroll-y, 0px));
+  }
+  /* The transformed card is now the composer's containing block. */
+  html[data-drawer] .composer-dock {
+    bottom: calc(var(--composer-safe-bottom) + var(--drawer-bleed-bottom, 0px));
+  }
+  html[data-drawer] #btn-scroll-bottom {
+    visibility: hidden;
+  }
+  /* The card's edge, dim and shadow; tapping it returns to the conversation. */
+  .drawer-scrim {
+    position: absolute;
+    inset: auto;
+    top: var(--drawer-top, 0px);
+    left: 0;
+    width: 100%;
+    height: var(--visual-viewport-height, 100dvh);
+    z-index: 30;
+    border-radius: calc(var(--drawer-p, 0) * 42px);
+    background: var(--drawer-card-dim);
+    box-shadow:
+      0 0 0 1px var(--line-2),
+      var(--drawer-card-shadow);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: translateX(calc(var(--drawer-p, 0) * var(--drawer-push)))
+      scale(calc(1 - var(--drawer-p, 0) * var(--drawer-shrink)));
+    transform-origin: 0 50%;
+    opacity: var(--drawer-p, 0);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform var(--drawer-time) var(--drawer-ease),
+      border-radius var(--drawer-time) var(--drawer-ease),
+      opacity 0.22s var(--drawer-ease);
+  }
+  html[data-drawer-open] .drawer-scrim {
+    transition:
+      transform var(--drawer-time) var(--drawer-ease),
+      border-radius var(--drawer-time) var(--drawer-ease),
+      opacity var(--drawer-time) var(--drawer-ease);
+  }
+  .sidebar {
+    position: absolute;
+    inset: auto;
+    top: var(--drawer-top, 0px);
+    left: 0;
+    height: var(--visual-viewport-height, 100dvh);
+    width: var(--drawer-w);
+    z-index: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    /* Share the smoothly transitioning root backdrop instead of holding an
+       opaque --chrome strip against Safari's top and bottom edges. */
+    background: transparent;
+    padding: calc(max(12px, env(safe-area-inset-top, 0px)) + 4px) 10px
+      max(12px, env(safe-area-inset-bottom, 0px))
+      max(10px, env(safe-area-inset-left, 0px));
+    gap: 12px;
+    /* Drags here close the drawer; they must never scroll the page. */
+    touch-action: none;
+    visibility: hidden;
+    transform: translateX(calc((var(--drawer-p, 0) - 1) * 12px));
+    opacity: var(--drawer-p, 0);
+    transition:
+      transform var(--drawer-time) var(--drawer-ease),
+      opacity var(--drawer-time) var(--drawer-ease);
+  }
+  html[data-drawer] .sidebar {
+    visibility: visible;
+  }
+  html[data-drawer-drag] :is(.paper-col, .sidebar, .drawer-scrim) {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-drawer],
+    html[data-drawer] body,
+    html[data-drawer] .app-shell,
+    html[data-drawer] .paper-col,
+    .sidebar,
+    .drawer-scrim {
+      transition: none;
+    }
+  }
+
+  /* Drawer content: the workspace tree at touch size. */
+  .sidebar-head {
+    min-height: 44px;
+    padding: 0 0 0 10px;
+  }
+  .brand h2 {
+    font-size: 18px;
+  }
+  .sidebar-head-actions {
+    gap: 8px;
+  }
+  .sidebar-head-actions .ibtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .sidebar-head-actions .ibtn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sidebar-search input {
+    height: 44px;
+    padding: 0 14px 0 40px;
+    border-radius: 12px;
+  }
+  .sidebar-search .s-ico {
+    left: 14px;
+    width: 15px;
+    height: 15px;
+  }
+  .sidebar-search .kbd {
+    display: none;
+  }
+  .sidebar-filter {
+    padding: 3px;
+    border-radius: 11px;
+  }
+  .filter-pill {
+    min-height: 36px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .filter-count {
+    font-size: 12px;
+  }
+  .session-list {
+    gap: 6px;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+  .ws-head {
+    min-height: 40px;
+    padding: 8px 10px 4px;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .ws-chev svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ws-folder svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ws-count {
+    font-size: 12px;
+  }
+  .ws-rows::before {
+    left: 17px;
+    bottom: 24px;
+  }
+  .session-item {
+    height: 48px;
+    padding: 0 12px 0 34px;
+    gap: 11px;
+    border-radius: 12px;
+  }
+  .s-runtime {
+    width: 15px;
+    height: 15px;
+    margin-inline: -3.5px;
+  }
+  .s-runtime svg {
+    width: 15px;
+    height: 15px;
+  }
+  .s-name {
+    font-size: 15px;
+  }
+  .s-changes {
+    gap: 2px;
+    padding: 0 12px 8px 53px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .session-row-wrap.is-wt-child .s-changes {
+    padding-left: 57px;
+  }
+  .s-change-stat {
+    font-size: 11.5px;
+  }
+  .s-time {
+    font-size: 12px;
+  }
+  .s-branch {
+    max-width: 44%;
+    padding: 4px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+  }
+  .sidebar-foot {
+    padding: 12px 8px 0;
+    font-size: 12.5px;
+  }
+
+  .m-banners {
+    padding: 8px var(--mobile-gutter) 0;
+  }
+  .app-shell.view-subpage .m-stream,
+  .app-shell.view-subpage .composer-dock {
+    display: none;
+  }
+  .app-shell.view-subpage .paper-col {
+    padding-bottom: 0;
+  }
+  .app-shell.view-subpage .paper-col::before {
+    display: none;
+  }
+  .bento.subpage.inspector-pane,
+  :root[data-theme="light"] .bento.subpage.inspector-pane,
+  .app-shell.view-changes .bento.subpage.inspector-pane,
+  .bento.subpage.inspector-pane[data-wide="changes"],
+  .bento.subpage.inspector-pane[data-wide="files"],
+  .bento.subpage.inspector-pane[data-wide="dag"] {
+    position: static;
+    top: auto;
+    right: auto;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    container-type: normal;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    animation: none;
+    transition: none;
+    overflow: visible;
+  }
+  .inspector-head {
+    min-height: 56px;
+    padding: 10px var(--mobile-gutter) 8px;
+    border-bottom: 0;
+    background: transparent;
+  }
+  .inspector-title {
+    font-size: 17px;
+    letter-spacing: -0.015em;
+  }
+  .inspector-tab {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .inspector-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  /* Quick actions follow the cards instead of sinking to the bottom of a short page. */
+  .inspector-body,
+  .inspector-body.is-dag-split {
+    flex: none;
+    overflow: visible;
+    padding: 4px var(--mobile-gutter)
+      calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .subpage-inner,
+  .subpage-inner.is-dag-split {
+    gap: 12px;
+  }
+  .inspector-body.is-dag-split .dag-split-card {
+    background: transparent;
+    padding: 0;
+    border: 0;
+  }
+  .inspector-foot {
+    padding: 0 var(--mobile-gutter)
+      calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 0;
+  }
+  .inspector-actions,
+  :root[data-theme="light"] .inspector-actions {
+    border-radius: 16px;
+    background: var(--code-bg);
+  }
+  .inspector-action-btn {
+    min-height: 58px;
+    padding: 10px 16px 10px 12px;
+  }
+  .inspector-action-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .inspector-action-label {
+    font-size: 14.5px;
+  }
+  .inspector-action-meta {
+    font-size: 12.5px;
+  }
+  .w-card,
+  :root[data-theme="light"] .w-card {
+    background: var(--code-bg);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+  .w-head {
+    font-size: 15px;
+  }
+  .ctx-label,
+  .ctx-usage-aside {
+    font-size: 13px;
+  }
+  .ctx-val.is-empty {
+    font-size: 15px;
+  }
+  .ctx-fact {
+    padding-block: 11px;
+  }
+  .ctx-fact dt {
+    font-size: 13.5px;
+  }
+  .ctx-fact dd {
+    font-size: 14px;
+  }
+  .ctx-fact dd.is-mono {
+    font-size: 13px;
+  }
+  .dag-empty-title {
+    font-size: 14px;
+  }
+  .dag-empty-hint {
+    font-size: 13px;
+  }
+  .diff-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .file-list {
+    max-height: 182px;
+  }
+  .file-row,
+  .subpage-diff-card .pill-btn {
+    min-height: 44px;
+  }
+  .diff-box {
+    max-height: none;
+    overflow: visible;
+  }
+  .diff-file-head {
+    top: 64px;
+    border-radius: 11px 11px 0 0;
+  }
+  .diff-sheet-meta {
+    flex-wrap: wrap;
+  }
+  .sheet {
+    padding: 16px;
+  }
+  .sheet.new-session-sheet {
+    padding: 0;
+  }
+  .new-session-head {
+    padding: 14px 14px 12px 16px;
+  }
+  .new-session-body {
+    padding: 14px 16px 16px;
+  }
+  .new-session-foot {
+    padding: 12px 16px;
+  }
+  .diff-sheet {
+    padding: 10px 12px;
+  }
+  .sketch-graph {
+    width: min(calc(100% - 2 * var(--sketch-gutter)), 680px);
+    --sketch-gutter: max(
+      10px,
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+  .sketch-graph-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sketch-overview {
+    max-height: min(28dvh, 180px);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .desk-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: inline-flex !important;
+  }
+  /* Equal specificity would otherwise let the rule above beat [hidden]. */
+  .mobile-only[hidden] {
+    display: none !important;
+  }
+  .approval-command .tool-diff-copy,
+  .question-card :is(.choice-btn, .card-actions .btn) {
+    min-height: 44px;
+  }
+  .m-stream {
+    flex: 1 0 auto;
+    overflow: visible;
+    padding-block: 8px 14px;
+    scrollbar-gutter: auto;
+  }
+  .m-stream > * {
+    width: min(100%, var(--chat-width), calc(100% - 2 * var(--chat-gutter)));
+  }
+  .composer-dock {
+    position: fixed;
+    inset-inline: 0;
+    bottom: var(--composer-safe-bottom);
+    z-index: 16;
+    padding: 6px var(--chat-gutter) 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .composer-dock > * {
+    pointer-events: auto;
+  }
+  .composer-dock :is(.composer-control, .send-btn) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  /* WebKit misdraws box-shadow on backdrop-filtered boxes (offset blur, square
+     corners on iOS 26), so the mobile dock separates itself from the transcript
+     with a dense surface and a hairline instead of shadows. */
+  .composer-dock :is(.composer-stack, .command-panel) {
+    background: color-mix(in srgb, var(--sub) 86%, transparent);
+    border-color: var(--line-2);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: none;
+    transition:
+      background-color 200ms var(--ease),
+      border-color 200ms var(--ease);
+  }
+  :root[data-theme="light"]
+    .composer-dock
+    :is(.composer-stack, .command-panel) {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    box-shadow: none;
+  }
+  .composer-dock[data-floating] :is(.composer-stack, .command-panel) {
+    background: color-mix(in srgb, var(--sub) 92%, transparent);
+    border-color: color-mix(in srgb, var(--ink-4) 40%, transparent);
+  }
+  :root[data-theme="light"]
+    .composer-dock[data-floating]
+    :is(.composer-stack, .command-panel) {
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border-color: color-mix(in srgb, var(--ink-4) 32%, transparent);
+  }
+  .composer-dock .composer-stack:has(#m-input:focus) {
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border-color: var(--accent);
+    box-shadow: none;
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 0;
+  }
+  .composer-dock .composer-box:has(#m-input:focus) {
+    background: transparent;
+  }
+  .composer-dock :is(.plan-strip, .docket-strip, .mailbox-bar) {
+    background: color-mix(in srgb, var(--code-bg) 38%, transparent);
+  }
+  :root[data-theme="light"]
+    .composer-dock
+    :is(.plan-strip, .docket-strip, .mailbox-bar) {
+    background: color-mix(in srgb, var(--code-bg) 48%, transparent);
+  }
+  .composer-dock .command-feedback {
+    background: color-mix(in srgb, var(--paper) 26%, transparent);
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  :root[data-theme="light"] .composer-dock .command-feedback {
+    background: color-mix(in srgb, var(--paper) 42%, transparent);
+  }
+  .composer-dock #command-output {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  #m-input {
+    transition: none;
+    -webkit-user-select: text;
+    user-select: text;
+    touch-action: manipulation;
+    pointer-events: auto;
+  }
+  #m-input:focus {
+    min-height: 2lh;
+  }
+  .composer-box {
+    padding: 7px 10px 6px;
+  }
+  .composer-box textarea {
+    max-height: clamp(
+      4lh,
+      calc(var(--composer-keyboard-height, 100svh) / 4),
+      150px
+    );
+  }
+  .composer-box textarea,
+  .sidebar-search input,
+  .pair-label input,
+  .question-custom-input,
+  .select-input {
+    font-size: 16px;
+  }
+  .plan-strip,
+  .docket-strip,
+  .mailbox-bar {
+    font-size: 12px;
+  }
+  .plan-summary,
+  .docket-strip,
+  .mailbox-row {
+    padding: 5px 10px;
+    gap: 7px;
+  }
+  .plan-steps {
+    padding: 6px 10px 8px 26px;
+    font-size: 12px;
+  }
+  .review-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .docket-strip {
+    min-height: 34px;
+    gap: 5px 8px;
+  }
+  .docket-info {
+    flex: 1 1 140px;
+    gap: 6px;
+  }
+  #docket-summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .docket-actions {
+    gap: 4px;
+  }
+  .docket-strip .docket-act {
+    min-height: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    border-radius: 7px;
+  }
+  .docket-strip #btn-docket-more {
+    width: 28px;
+    padding: 0;
+  }
+  .docket-strip #btn-docket-exit {
+    background: var(--accent-soft);
+    padding-inline: 9px;
+  }
+  .docket-menu .docket-act {
+    height: auto;
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .app-shell:has(.question-card[tabindex]) .m-header {
+    background: var(--paper);
+  }
+  .mailbox-acts button,
+  .mailbox-item-withdraw {
+    min-height: 32px;
+  }
+  .plan-summary {
+    min-height: 36px;
+  }
+  .plan-bar {
+    width: 52px;
+  }
+  .send-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .model-control {
+    max-width: min(24ch, 100%);
+  }
+  .model-picker {
+    max-width: none;
+    max-height: clamp(
+      170px,
+      calc(100dvh - var(--composer-dock-height, 160px) - 14px),
+      380px
+    );
+  }
+  .keyboard-open .model-picker {
+    max-height: clamp(
+      170px,
+      calc(var(--composer-keyboard-height, 100svh) - 118px),
+      380px
+    );
+  }
+  #composer-actions button,
+  .model-picker :is(.model-picker-option, .model-effort-option) {
+    min-height: 44px;
+  }
+  .msg-row.mine .bubble {
+    max-width: 88%;
+    font-size: 15px;
+  }
+  .msg-row.agent .bubble {
+    font-size: 15.5px;
+  }
+  .msg-row.turn-card {
+    border-radius: 14px;
+  }
+  .turn-bar {
+    min-height: 42px;
+    padding: 4px 8px 4px 12px;
+    gap: 6px;
+  }
+  .turn-trace-trigger {
+    min-height: 36px;
+    padding: 4px 6px 4px 2px;
+    gap: 6px;
+  }
+  .turn-bar .turn-bar-right.reply-meta .reply-copy {
+    opacity: 0.85;
+    min-height: 30px;
+  }
+  .turn-trace-drawer {
+    padding: 10px 13px 12px;
+  }
+  .turn-previews {
+    padding: 10px 13px;
+  }
+  .turn-body {
+    padding: 14px 15px 16px;
+  }
+}
+@media (max-width: 360px) {
+  .model-effort {
+    padding-inline: 8px;
+  }
+  .model-effort-options {
+    gap: 1px;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@axiom/harness",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tools": "./src/tools/index.ts",
+    "./git-protection": "./src/tools/command/git_protection.ts",
+    "./prompts": "./src/prompts/index.ts",
+    "./broadcast": "./src/broadcast/shared_broadcast.ts",
+    "./browser": "./src/browser/index.ts",
+    "./schedules": "./src/schedules/index.ts",
+    "./schedules/proposal_tool": "./src/schedules/proposal_tool.ts"
+  },
+  "dependencies": {
+    "@axiom/core": "*",
+    "@axiom/settings": "*",
+    "cheerio": "^1.2.0",
+    "html-to-text": "^10.0.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/html-to-text": "^9.0.4"
+  }
+}

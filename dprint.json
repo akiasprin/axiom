@@ -1,0 +1,13 @@
+{
+  "excludes": ["**/*.md", "**/package-lock.json", "**/dist/**"],
+  "clangFormat": {
+    "BasedOnStyle": "LLVM",
+    "SortIncludes": "Never"
+  },
+  "plugins": [
+    "npm:@dprint/prettier",
+    "npm:@dprint/ruff",
+    "npm:@dprint/clang-format",
+    "npm:@dprint/dockerfile"
+  ]
+}

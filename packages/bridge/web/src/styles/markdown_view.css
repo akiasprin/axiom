@@ -1,0 +1,341 @@
+/* Standalone preview for Markdown files linked from a reply. It reads like a
+   reply in the WebUI: same tokens, type and reading width. */
+.md-preview-root {
+  --doc-width: 740px;
+  --doc-gutter: clamp(20px, 5vw, 48px);
+  --bar-height: 56px;
+}
+/* The page scrolls the viewport. A scrolling body would keep the header and
+   outline from sticking. */
+html.md-preview-root,
+.md-preview-root body {
+  height: auto;
+  min-height: 100%;
+}
+html.md-preview-root {
+  overflow: auto;
+}
+.md-preview-root body {
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.md-preview-root {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---- Header ---- */
+.md-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--bar-height);
+  padding: max(8px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) 8px
+    max(20px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease);
+}
+.md-preview-root.is-scrolled .md-preview-bar {
+  border-bottom-color: var(--line);
+}
+.md-preview-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.md-preview-name,
+.md-preview-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.md-preview-name {
+  font: 600 14.5px/1.3 var(--sans);
+  letter-spacing: -0.005em;
+  color: var(--ink-1);
+}
+.md-preview-path {
+  font: 400 11.5px/1.3 var(--mono);
+  color: var(--ink-3);
+}
+
+/* Preview / Source, in the grammar of the sidebar filter pills. */
+.md-preview-modes {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--sub) 38%, transparent);
+}
+.md-preview-mode {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  font: 600 12px/1 var(--sans);
+}
+.md-preview-mode:hover:not([aria-pressed="true"]) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+.md-preview-mode:active {
+  transform: scale(0.97);
+}
+.md-preview-mode[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: default;
+}
+#md-preview-theme {
+  flex: none;
+}
+
+/* ---- Layout: a centered reading column, outline in the right margin ---- */
+.md-preview-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, var(--doc-width))
+    minmax(0, 1fr);
+  padding: 36px max(var(--doc-gutter), env(safe-area-inset-right)) 112px
+    max(var(--doc-gutter), env(safe-area-inset-left));
+}
+.md-preview-main {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.md-preview-outline {
+  grid-column: 3;
+  position: sticky;
+  top: calc(var(--bar-height) + 28px);
+  align-self: start;
+  width: 208px;
+  max-height: calc(100dvh - var(--bar-height) - 56px);
+  margin-inline-start: 48px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.md-preview-outline-title {
+  margin: 0 0 10px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.md-preview-outline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-preview-outline a {
+  display: block;
+  padding: 4px 0 4px 14px;
+  box-shadow: inset 1px 0 0 var(--line);
+  color: var(--ink-3);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+.md-preview-outline .is-nested a {
+  padding-inline-start: 26px;
+  font-size: 12.5px;
+}
+.md-preview-outline a:hover {
+  color: var(--ink-1);
+}
+.md-preview-outline a[aria-current] {
+  color: var(--accent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+@media (max-width: 1239px) {
+  .md-preview-outline {
+    display: none;
+  }
+}
+
+/* ---- Front matter properties ---- */
+.md-preview-meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 22px;
+  margin: 0 0 34px;
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sub) 50%, transparent);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.md-preview-meta dt {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--ink-3);
+}
+.md-preview-meta dd {
+  margin: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Document typography ---- */
+.md-preview-content .bridge-markdown {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--ink-1);
+}
+/* :where keeps this below the shared rules that trim blockquote edges. */
+.md-preview-content
+  .bridge-markdown
+  :where(p, ul, ol, blockquote, table, pre, .code-block, .katex-display) {
+  margin-block: 1em;
+}
+.md-preview-content .bridge-markdown li {
+  margin-block: 0.3em;
+}
+.md-preview-content .bridge-markdown :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: calc(var(--bar-height) + 20px);
+  color: var(--ink-1);
+}
+.md-preview-content .bridge-markdown h1 {
+  margin: 1.6em 0 0.55em;
+  font-size: 2em;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.md-preview-content .bridge-markdown h2 {
+  margin: 2.1em 0 0.75em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.4em;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+}
+.md-preview-content .bridge-markdown h3 {
+  margin: 1.8em 0 0.55em;
+  font-size: 1.15em;
+  line-height: 1.4;
+}
+.md-preview-content .bridge-markdown h4 {
+  margin: 1.6em 0 0.45em;
+  font-size: 1em;
+}
+.md-preview-content .bridge-markdown :is(h5, h6) {
+  margin: 1.5em 0 0.4em;
+  font-size: 0.875em;
+  color: var(--ink-2);
+}
+.md-preview-content
+  .bridge-markdown
+  :is(h1, h2, h3, h4)
+  + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0.9em;
+}
+.md-preview-content .bridge-markdown.bridge-markdown > :first-child {
+  margin-top: 0;
+}
+.md-preview-content .bridge-markdown img {
+  border: 1px solid var(--line);
+}
+/* An image on its own line sits on the paragraph without a text baseline gap. */
+.md-preview-content .bridge-markdown p > img:only-child {
+  display: block;
+}
+.md-preview-content .bridge-markdown :is(.code-block, pre) {
+  margin-block: 1.25em;
+}
+.md-preview-content .bridge-markdown .code-block pre {
+  margin: 0;
+  padding: 12px 18px;
+  line-height: 1.6;
+}
+.md-preview-content .bridge-markdown table {
+  margin-block: 1.25em;
+}
+.md-preview-content .bridge-markdown .katex-display {
+  margin-block: 1.3em;
+}
+.md-preview-content .bridge-markdown hr {
+  margin-block: 2.4em;
+}
+.md-preview-content .bridge-markdown .footnotes {
+  margin-top: 3em;
+  padding-top: 1em;
+  font-size: 0.875em;
+  color: var(--ink-3);
+}
+
+/* ---- Source ---- */
+.md-preview-source {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 13.5px/1.65 var(--mono);
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.md-preview-status {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: var(--sub);
+  color: var(--ink-1);
+  font-size: 13px;
+  box-shadow: var(--shadow-float);
+}
+
+@media (max-width: 640px) {
+  .md-preview-bar {
+    gap: 8px;
+    padding-inline: max(14px, env(safe-area-inset-left))
+      max(14px, env(safe-area-inset-right));
+  }
+  .md-preview-mode {
+    padding: 0 10px;
+  }
+  .md-preview-layout {
+    padding-top: 20px;
+    padding-bottom: 72px;
+  }
+  .md-preview-content .bridge-markdown h1 {
+    font-size: 1.75em;
+  }
+  .md-preview-content .bridge-markdown h2 {
+    font-size: 1.3em;
+  }
+  .md-preview-meta {
+    gap: 5px 16px;
+    margin-bottom: 28px;
+    padding: 11px 14px;
+  }
+  .md-preview-source {
+    padding: 14px 16px;
+    font-size: 12.5px;
+  }
+}

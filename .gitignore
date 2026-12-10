@@ -1,0 +1,29 @@
+# npm and generated output
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+npm-debug.log*
+__pycache__/
+*.py[cod]
+/plugins/install.log
+/plugins/install.status
+/plugins/browser-camoucat/browser/
+/plugins/browser-camoucat/browser-path.txt
+/plugins/browser-camoucat/network-sandbox
+/plugins/browser-camoucat/.install-*/
+
+# Local configuration and Axiom state
+.env
+.env.*
+!.env.example
+!.env.*.example
+.axiom/
+
+# macOS metadata
+.DS_Store
+
+docs/archived/
+docs/mockups/

@@ -1,0 +1,21 @@
+{
+  "name": "@axiom/browser-camoucat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "install:browser": "node install.mjs",
+    "check": "node --check index.mjs && node --check broker.mjs && node --check isolation.mjs && node --check install.mjs && node --check pins.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node --test test/browser.smoke.mjs"
+  },
+  "dependencies": {
+    "camoucat": "0.5.11",
+    "ipaddr.js": "2.3.0",
+    "playwright-core": "1.62.0"
+  }
+}
